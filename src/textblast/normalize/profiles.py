@@ -36,6 +36,38 @@ class Profile:
 LATIN_STEPS = ("spans", "graphemes", "fold_jv", "fold_wy", "fold_kc")
 LATIN_BROAD_STEPS = (*LATIN_STEPS, "delete_h", "vowel_pairs", "ci_vowel")
 
+GERMAN_STEPS = ("spans", "graphemes")
+
+# 23 most frequent German letters from corpus counts (including many non-German text occurrences) (with j -> i folded upstream,
+# and q, x left out). Mapped 1-to-1 to the 23 symbols of SYMBOLS without Latin swaps.
+GERMAN_TABLE: dict[str, str] = {
+    # Top 9 letters -> single-symbol seed groups
+    "e": "A",
+    "n": "G",
+    "i": "N",
+    "s": "F",
+    "r": "P",
+    "t": "Y",
+    "a": "H",
+    "h": "C",
+    "d": "W",
+    # Remaining 14 letters (ranks 10-23) -> remaining 14 symbols
+    "u": "S",
+    "l": "T",
+    "c": "I",
+    "o": "V",
+    "m": "L",
+    "g": "M",
+    "b": "K",
+    "w": "R",
+    "f": "E",
+    "z": "Q",
+    "k": "B",
+    "v": "J",
+    "p": "Z",
+    "y": "D",
+}
+
 # Frozen from `textblast alphabet suggest --profile latin-broad` on a corpus of early modern Latin texts
 # (2026-10-23, with k → c). Letters: a b c d e f g i l m n o p q r s t u x z (20).
 # The 9 most frequent letters (i e u t s a n r o, 70% of all letters) have single-letter seed groups; m, the most
@@ -95,6 +127,13 @@ PROFILES: dict[str, Profile] = {
                 "textreuse-blast ENG encoding, byte for byte (parity tests only).", allow_collisions=True),
         Profile("compat-fin", (_COMPAT_SPANS, "compat_fin"), COMPAT_FIN_TABLE,
                 "textreuse-blast FIN encoding, byte for byte (parity tests only).", allow_collisions=True),
+
+        Profile(
+                    "german",
+                    GERMAN_STEPS,
+                    GERMAN_TABLE,
+                    "German (18th-c. / frequency-selected): 23 letters 1-to-1 (j -> i folded upstream; q, x omitted).",
+                ),
     )
 }
 
