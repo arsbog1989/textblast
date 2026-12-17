@@ -36,12 +36,18 @@ class Profile:
 LATIN_STEPS = ("spans", "graphemes", "fold_jv", "fold_wy", "fold_kc")
 LATIN_BROAD_STEPS = (*LATIN_STEPS, "delete_h", "vowel_pairs", "ci_vowel")
 
-GERMAN_STEPS = ("spans", "graphemes")
 
-# 23 most frequent German letters from corpus counts (including many non-German text occurrences) (with j -> i folded upstream,
-# and q, x left out). Mapped 1-to-1 to the 23 symbols of SYMBOLS without Latin swaps.
+GERMAN_STEPS = (
+    "spans",
+    "graphemes",
+)
+
+
+# 23 most frequent letters from corpus counts (including non-German passages),
+# with j -> i folded upstream and q, x omitted. Mapped 1-to-1 to the 23 symbols
+# without Latin/Roman letter folds (w, k, v, y, h stay distinct).
 GERMAN_TABLE: dict[str, str] = {
-    # Top 9 letters -> single-symbol seed groups
+    # Ranks 1–9 -> single-symbol seed groups
     "e": "A",
     "n": "G",
     "i": "N",
@@ -51,7 +57,7 @@ GERMAN_TABLE: dict[str, str] = {
     "a": "H",
     "h": "C",
     "d": "W",
-    # Remaining 14 letters (ranks 10-23) -> remaining 14 symbols
+    # Ranks 10–23 -> remaining 14 symbols
     "u": "S",
     "l": "T",
     "c": "I",
@@ -129,11 +135,11 @@ PROFILES: dict[str, Profile] = {
                 "textreuse-blast FIN encoding, byte for byte (parity tests only).", allow_collisions=True),
 
         Profile(
-                    "german",
-                    GERMAN_STEPS,
-                    GERMAN_TABLE,
-                    "German (18th-c. / frequency-selected): 23 letters 1-to-1 (j -> i folded upstream; q, x omitted).",
-                ),
+            "german",
+            GERMAN_STEPS,
+            GERMAN_TABLE,
+            "German (18th-c. / frequency-selected): 23 letters 1-to-1; historical character preprocessing is external.",
+        ),
     )
 }
 
